@@ -1,0 +1,61 @@
+{
+  "contract_id": "SLA-2025-0103",
+  "vendor": "SteriClave Systems GmbH",
+  "client": "Hôpital Saint-Exupéry",
+  "effective_date": "2025-09-01",
+  "expiry_date": "2028-08-31",
+  "service_description": "Full-service maintenance and emergency repair for central sterile services department (CSSD) equipment across all Hôpital Saint-Exupéry sites. Coverage includes 8 steam sterilizers (autoclaves), 12 washer-disinfectors, 4 low-temperature hydrogen peroxide sterilizers, and associated water treatment systems. CSSD downtime directly impacts surgical capacity — each hour of sterilization unavailability delays up to 6 surgical procedures.",
+  "clauses": [
+    {
+      "clause_id": "2.1",
+      "section": "2. Critical Response",
+      "title": "Emergency Response — Sterilization Equipment",
+      "text": "For Critical (P1) incidents where sterilization capacity is reduced below 50% of normal throughput, Vendor must have a qualified technician on-site within 2 hours, 24/7/365. For Major (P2) incidents where capacity is reduced but above 50%, on-site within 6 hours during business hours. Every hour of P1 downtime results in an average of 6 surgical procedure delays.",
+      "response_time_minutes": 120,
+      "onsite_time_hours": 2,
+      "surgical_impact_per_hour": 6
+    },
+    {
+      "clause_id": "2.2",
+      "section": "2. Critical Response",
+      "title": "Maximum Equipment Downtime",
+      "text": "For P1 incidents on sterilizers, maximum allowable downtime is 3 hours per incident. For P2, maximum is 12 hours. For washer-disinfectors, maximum P1 downtime is 6 hours and P2 is 24 hours. Downtime exceeding these limits triggers automatic penalty calculation under Section 6.1. Scheduled preventive maintenance (published 30 days in advance) is excluded.",
+      "max_downtime_hours_per_month": 3,
+      "exclusions": ["preventive_maintenance_30d_notice", "hospital_utility_failure"],
+      "measurement": "ticket_creation_to_equipment_operational"
+    },
+    {
+      "clause_id": "6.1",
+      "section": "6. Penalties",
+      "title": "Service Credit — Sterilization Downtime",
+      "text": "For each full hour of P1 sterilizer downtime exceeding the 3-hour allowance, Vendor shall issue a service credit of €1,200.00 per hour, reflecting the cost of emergency outsourcing to external sterilization services. For P2, the rate is €600.00 per hour. Service credits are capped at €15,000.00 per incident. Three or more P1 breaches in a 6-month period constitute grounds for termination under Section 9.2.",
+      "penalty_per_hour_eur": 1200,
+      "penalty_cap_eur": 15000,
+      "monthly_service_fee_eur": 8000,
+      "repeat_breach_threshold": 3,
+      "repeat_breach_window_months": 6
+    }
+  ],
+  "severity_definitions": {
+    "P1": {
+      "label": "Critical",
+      "description": "Sterilization capacity below 50%. Surgical procedures being delayed or at risk of cancellation. External sterilization services being activated.",
+      "response_time_minutes": 120,
+      "examples": [
+        "Multiple autoclave failures during peak surgical day",
+        "Water treatment system failure affecting all sterilizers",
+        "Hydrogen peroxide sterilizer catastrophic leak"
+      ]
+    },
+    "P2": {
+      "label": "Major",
+      "description": "Sterilization capacity reduced but above 50%. Some rescheduling required but no surgical cancellations.",
+      "response_time_minutes": 360,
+      "examples": [
+        "Single autoclave door seal failure",
+        "Washer-disinfector pump malfunction",
+        "Steam quality below specification"
+      ]
+    }
+  }
+}

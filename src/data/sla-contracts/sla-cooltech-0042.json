@@ -1,0 +1,90 @@
+{
+  "contract_id": "SLA-2025-0042",
+  "vendor": "CoolTech Industries GmbH",
+  "client": "Acme Logistics SA",
+  "effective_date": "2025-01-01",
+  "expiry_date": "2027-12-31",
+  "service_description": "HVAC and cooling system maintenance, 24/7 remote monitoring, and emergency repair services for Warehouse Facilities A, B, and C at Acme Logistics SA, Lyon Distribution Center. Coverage includes chiller plants, air handling units, refrigerant systems, and cold storage units.",
+  "clauses": [
+    {
+      "clause_id": "4.1",
+      "section": "4. Response & Availability",
+      "title": "Response Time Obligation",
+      "text": "Vendor shall acknowledge any Severity 1 (S1) or Severity 2 (S2) incident within 30 minutes of ticket creation in the Client's ITSM system. Vendor shall have a qualified HVAC technician physically on-site at the affected facility within 2 hours of ticket creation. Failure to meet these response times on more than 2 incidents per calendar month constitutes a breach of this clause, enforceable under Section 8.1.",
+      "response_time_minutes": 30,
+      "onsite_time_hours": 2,
+      "max_response_breaches_per_month": 2
+    },
+    {
+      "clause_id": "4.2",
+      "section": "4. Response & Availability",
+      "title": "Maximum Downtime Allowance",
+      "text": "For Severity 1 (S1) incidents affecting cooling systems or cold storage, the maximum allowable downtime is 4 hours per calendar month, measured from ticket creation timestamp to system restoration confirmation. For Severity 2 (S2) incidents, the maximum allowable downtime is 8 hours per calendar month. Downtime includes any period where cooling is unavailable to the affected facility, regardless of proximate cause, unless directly caused by Force Majeure events as defined in Section 12. Scheduled maintenance windows communicated in writing at least 48 hours in advance are excluded from downtime calculation.",
+      "max_downtime_hours_per_month": 4,
+      "exclusions": ["force_majeure", "scheduled_maintenance_48h_notice"],
+      "measurement": "ticket_creation_to_system_restoration"
+    },
+    {
+      "clause_id": "8.1",
+      "section": "8. Penalties & Service Credits",
+      "title": "Service Credit Schedule — Downtime Breach",
+      "text": "For each full hour (or portion thereof) of downtime exceeding the allowance specified in Clause 4.2, Vendor shall automatically issue a service credit of €800.00 per excess hour to Client. Service credits under this clause are capped at 50% of the monthly service fee (€6,000.00 of the €12,000.00 monthly fee). Credits must be applied as a reduction to the following calendar month's invoice, or if the contract has terminated, paid in cash within 30 calendar days. Repeated downtime breaches (defined as 3 or more months with at least one breach each, within any rolling 12-month period) entitle Client to terminate this Agreement for cause under Section 10.3 without penalty or early-termination fee.",
+      "penalty_per_hour_eur": 800,
+      "penalty_cap_eur": 6000,
+      "monthly_service_fee_eur": 12000,
+      "cap_basis": "50_percent_monthly_fee",
+      "repeat_breach_threshold": 3,
+      "repeat_breach_window_months": 12
+    },
+    {
+      "clause_id": "8.2",
+      "section": "8. Penalties & Service Credits",
+      "title": "Service Credit Schedule — Response Time Breach",
+      "text": "For each incident where Vendor fails to meet the response time obligations in Clause 4.1, Vendor shall issue a fixed service credit of €500.00 per incident. This is independent of and additional to any downtime-related credits under Clause 8.1. Response time breaches beyond 2 incidents per calendar month escalate to €1,000.00 per additional incident.",
+      "penalty_per_incident_eur": 500,
+      "escalated_penalty_per_incident_eur": 1000,
+      "max_free_breaches_per_month": 2
+    },
+    {
+      "clause_id": "10.3",
+      "section": "10. Termination",
+      "title": "Termination for Cause — Repeated Breach",
+      "text": "Client may terminate this Agreement for cause without payment of any early-termination fee or penalty if Vendor commits 3 or more downtime breaches (as defined in Section 8.1) within any rolling 12-month period. Client must provide written notice of termination within 60 calendar days of the third qualifying breach. Upon termination under this clause, Vendor shall cooperate fully in transition services for a period of up to 90 calendar days at the rates specified in Schedule B. Any outstanding service credits shall survive termination and be paid in cash within 30 calendar days."
+    }
+  ],
+  "severity_definitions": {
+    "S1": {
+      "label": "Critical",
+      "description": "Complete loss of cooling or cold storage affecting warehouse operations. Product at immediate risk of spoilage or regulatory non-compliance.",
+      "response_time_minutes": 30,
+      "examples": [
+        "Total HVAC system failure",
+        "Chiller plant shutdown",
+        "Refrigerant leak in cold storage area",
+        "Cooling tower failure during peak thermal load"
+      ]
+    },
+    "S2": {
+      "label": "Major",
+      "description": "Partial loss of cooling or temperature control. Temperature approaching but not yet exceeding safe storage limits. Redundant systems still operational.",
+      "response_time_minutes": 60,
+      "examples": [
+        "Single air handling unit failure in multi-unit zone",
+        "Temperature control system drift exceeding ±2°C",
+        "Compressor cycling irregularly",
+        "Condenser efficiency degradation"
+      ]
+    },
+    "S3": {
+      "label": "Minor",
+      "description": "Non-critical anomaly detected. No immediate impact on temperature or operations. Scheduled repair acceptable.",
+      "response_time_minutes": 240,
+      "examples": [
+        "Unusual vibration or noise from equipment",
+        "Condensate drain partial blockage",
+        "Filter replacement due",
+        "Sensor calibration drift within tolerance"
+      ]
+    }
+  }
+}

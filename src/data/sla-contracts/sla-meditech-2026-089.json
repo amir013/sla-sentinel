@@ -1,0 +1,85 @@
+{
+  "contract_id": "SLA-2026-0089",
+  "vendor": "MediTech Imaging Solutions SARL",
+  "client": "Hôpital Saint-Exupéry",
+  "effective_date": "2026-01-01",
+  "expiry_date": "2028-12-31",
+  "service_description": "Full-service maintenance, calibration, and emergency repair for medical imaging equipment across all Hôpital Saint-Exupéry sites. Coverage includes 3 MRI scanners (Siemens Magnetom), 4 CT scanners (GE Revolution), 6 ultrasound units, and 2 interventional radiology suites. Vendor provides 24/7/365 coverage with guaranteed response times tied to clinical impact.",
+  "clauses": [
+    {
+      "clause_id": "5.1",
+      "section": "5. Response & Clinical Continuity",
+      "title": "Emergency Response Time — Imaging Equipment",
+      "text": "For Critical (P1) incidents where an imaging modality is completely unavailable and patient diagnosis or treatment is actively delayed, Vendor must have a qualified field engineer on-site within 90 minutes of ticket creation, 24/7/365. For Urgent (P2) incidents where imaging is degraded but alternative modalities are available, on-site response within 4 hours during business hours (07:00-22:00) is required. Every 30-minute delay beyond the response window delays 2 scheduled patient procedures on average.",
+      "response_time_minutes": 90,
+      "onsite_time_hours": 1.5,
+      "clinical_impact": "patient_diagnosis_treatment_delay"
+    },
+    {
+      "clause_id": "5.2",
+      "section": "5. Response & Clinical Continuity",
+      "title": "Maximum Equipment Downtime Allowance",
+      "text": "For P1 incidents on MRI or CT scanners, maximum allowable downtime is 4 hours per incident from ticket creation to confirmed operational status. For P2 incidents, maximum is 12 hours. For ultrasound and general radiology, maximum is 24 hours. Downtime exceeding these limits triggers automatic penalty calculation under Section 9.1. Scheduled preventive maintenance windows (published 7 days in advance) are excluded. Equipment unavailable due to hospital-provided utility failure (power, cooling water) is excluded under Section 14.3.",
+      "max_downtime_hours_per_month": 4,
+      "exclusions": ["hospital_utility_failure", "scheduled_maintenance_7d_notice"],
+      "measurement": "ticket_creation_to_confirmed_operational"
+    },
+    {
+      "clause_id": "9.1",
+      "section": "9. Penalties & Service Credits",
+      "title": "Service Credit Schedule — Clinical Downtime",
+      "text": "For each full hour (or portion thereof) of P1 equipment downtime exceeding the allowance in Clause 5.2, Vendor shall issue a service credit of €1,500.00 per excess hour. For P2 equipment, the rate is €750.00 per excess hour. Additionally, for every 2 hours of excess P1 downtime beyond the first 4 hours, Vendor shall pay a clinical impact compensation of €3,000.00 to the hospital's patient care fund. Total service credits under this clause are capped at €25,000.00 per incident. Repeated critical breaches (3 or more P1 breaches in a 6-month period) constitute grounds for termination under Section 12.2.",
+      "penalty_per_hour_eur": 1500,
+      "clinical_compensation_per_2h_eur": 3000,
+      "penalty_cap_eur": 25000,
+      "monthly_service_fee_eur": 18000,
+      "cap_basis": "per_incident",
+      "repeat_breach_threshold": 3,
+      "repeat_breach_window_months": 6
+    },
+    {
+      "clause_id": "9.2",
+      "section": "9. Penalties & Service Credits",
+      "title": "Service Credit Schedule — Response Time Breach",
+      "text": "For each P1 incident where Vendor fails to meet the 90-minute on-site response time in Clause 5.1, a fixed penalty of €3,000.00 applies. For each P2 response time breach, €1,500.00 applies. These are independent of and additional to downtime-related credits under Clause 9.1. Response time penalties double if the delay directly results in a canceled surgical or interventional procedure.",
+      "penalty_per_p1_incident_eur": 1500,
+      "penalty_per_p2_incident_eur": 750,
+      "doubled_if_procedure_cancelled": true
+    }
+  ],
+  "severity_definitions": {
+    "P1": {
+      "label": "Critical",
+      "description": "Complete unavailability of an imaging modality. Patient diagnosis or treatment is actively delayed. No alternative modality available within 2 hours.",
+      "response_time_minutes": 90,
+      "examples": [
+        "MRI scanner quench or magnet failure",
+        "CT scanner tube failure during emergency trauma scan",
+        "Interventional radiology system crash mid-procedure",
+        "PACS server total failure affecting all modalities"
+      ]
+    },
+    "P2": {
+      "label": "Urgent",
+      "description": "Imaging modality degraded but operational. Alternative modalities available. Patient impact is scheduling delay, not clinical emergency.",
+      "response_time_minutes": 240,
+      "examples": [
+        "MRI gradient coil intermittent fault",
+        "CT detector element failure (partial ring artifact)",
+        "Ultrasound probe connector failure",
+        "Contrast injector malfunction"
+      ]
+    },
+    "P3": {
+      "label": "Routine",
+      "description": "Non-urgent issue. Equipment operational with workaround. Scheduled repair acceptable within 48 hours.",
+      "response_time_minutes": 480,
+      "examples": [
+        "Monitor calibration drift",
+        "DICOM tag formatting issue",
+        "Patient table cosmetic damage",
+        "Software update available"
+      ]
+    }
+  }
+}

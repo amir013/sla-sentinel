@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SLA Sentinel
 
-## Getting Started
+**Vultr Track — RAISE Summit Hackathon 2026**
 
-First, run the development server:
+Automated SLA breach detection agent for enterprise vendor contracts. Reads ITSM tickets, retrieves SLA clauses, calculates penalties with deterministic tools, and drafts escalation memos — powered by Vultr Serverless Inference with NVIDIA Nemotron Cascade 2.
+
+## The Problem
+
+Companies lose 5–15% of contract value to unclaimed SLA penalties. Checking every ticket against every contract takes ~47 minutes manually. Most breaches go undetected.
+
+## Agent Workflow
+
+8-step pipeline: 2 Vultr LLM steps + 6 deterministic engine steps.
+
+| Step | Engine | What It Does |
+|------|--------|-------------|
+| Parse incident report | Vultr LLM | Extracts vendor, ticket ID, timestamps from free text |
+| Retrieve SLA contract | Deterministic | Matches vendor to contract across 6 indexed contracts |
+| Retrieve ticket logs | Deterministic | Pulls timestamp data from ITSM |
+| Calculate downtime | Deterministic | Computes actual vs allowed hours |
+| Check SLA threshold | Deterministic | Classifies breach severity (NONE/MINOR/MAJOR/CRITICAL) |
+| Calculate penalty | Deterministic | Computes service credit with ceiling rounding and caps |
+| Collect evidence | Deterministic | Assembles auditable citation chain |
+| Generate escalation memo | Vultr LLM | Drafts professional memo with recommendations |
+
+**The LLM never touches money.** All financial calculations are deterministic TypeScript functions.
+
+## Demo
+
+Two companies, 9 ITSM tickets across logistics and healthcare. Click any "Check SLA" to watch the 8-step investigation in real time with Vultr LLM and Engine tags. Results show breach verdict, penalty, evidence chain, and escalation memo with human override.
+
+## Built During the Hackathon
+
+All code written July 4–5, 2026. Synthetic contracts, tickets, and penalty tables authored during the event. Vultr integration activated with hackathon-provided credits.
+
+## Tech Stack
+
+- Next.js 16, Tailwind CSS 4, TypeScript
+- Vultr Serverless Inference (NVIDIA Nemotron Cascade 2, OpenAI-compatible API)
+- JSON document store (6 contracts, 2 companies, 9 tickets)
+
+## Run Locally
 
 ```bash
+npm install
+# Add Vultr inference API key to .env: vultr_key='your-key'
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

@@ -1,0 +1,63 @@
+{
+  "contract_id": "SLA-2026-0112",
+  "vendor": "VitalSync Medical Systems SARL",
+  "client": "Hôpital Saint-Exupéry",
+  "effective_date": "2026-02-01",
+  "expiry_date": "2029-01-31",
+  "service_description": "Maintenance, calibration, and emergency repair of patient monitoring infrastructure across all Hôpital Saint-Exupéry departments. Coverage includes 240 bedside monitors (ICU, NICU, PACU, emergency), 45 central monitoring stations, 80 telemetry transmitters, and the hospital-wide monitoring data network. System is classified as life-critical — monitoring failure in ICU directly threatens patient safety.",
+  "clauses": [
+    {
+      "clause_id": "4.1",
+      "section": "4. Life-Critical Response",
+      "title": "Emergency Response — Patient Monitoring",
+      "text": "For Life-Critical (LC1) incidents where any ICU or NICU bedside monitor is non-functional or central monitoring alarms are not reaching the nursing station, Vendor must respond within 15 minutes via remote diagnostic session and have a field engineer on-site within 60 minutes, 24/7/365. For Urgent (LC2) incidents in non-critical care areas, remote response within 30 minutes and on-site within 4 hours. Every 15 minutes of LC1 monitoring gap constitutes a patient safety incident under hospital policy CP-042.",
+      "response_time_minutes": 15,
+      "onsite_time_hours": 1,
+      "patient_safety_classification": "life_critical"
+    },
+    {
+      "clause_id": "4.2",
+      "section": "4. Life-Critical Response",
+      "title": "Maximum Monitoring Gap Allowance",
+      "text": "For LC1 incidents, maximum allowable monitoring gap is 30 minutes per patient bed, measured from alarm loss to confirmed restoration of monitoring data at the central station. For LC2, maximum gap is 4 hours. Exceeding these limits triggers mandatory incident reporting to the hospital's Clinical Risk Committee within 24 hours and penalty calculation under Section 8.1.",
+      "max_downtime_hours_per_month": 0.5,
+      "measurement": "alarm_loss_to_monitoring_restored",
+      "regulatory_reporting": "clinical_risk_committee_24h"
+    },
+    {
+      "clause_id": "8.1",
+      "section": "8. Penalties",
+      "title": "Service Credit — Monitoring Gap Penalty",
+      "text": "For each full hour (or portion thereof) of LC1 monitoring gap exceeding the 30-minute allowance, Vendor shall issue a service credit of €1,500.00 per affected patient bed, reflecting the cost of 1:1 nursing observation. For LC2, the rate is €500.00 per hour per affected bed. Total credits capped at €30,000.00 per incident. Any LC1 breach requires a Root Cause Analysis (RCA) report delivered within 5 business days. Failure to deliver RCA adds €5,000.00 penalty.",
+      "penalty_per_hour_eur": 1500,
+      "penalty_cap_eur": 30000,
+      "rca_required": true,
+      "rca_penalty_eur": 5000,
+      "monthly_service_fee_eur": 35000
+    }
+  ],
+  "severity_definitions": {
+    "LC1": {
+      "label": "Life-Critical",
+      "description": "ICU or NICU bedside monitor non-functional. Central station alarms not reaching nursing station. Patient safety directly compromised. 1:1 nursing observation required.",
+      "response_time_minutes": 15,
+      "examples": [
+        "Central monitoring server crash during night shift",
+        "ICU bedside monitor bank failure",
+        "Telemetry network outage in NICU",
+        "Alarm notification system failure"
+      ]
+    },
+    "LC2": {
+      "label": "Urgent",
+      "description": "Monitoring degraded in non-critical area. Alarms still functional but data trending unavailable. No immediate patient safety risk.",
+      "response_time_minutes": 30,
+      "examples": [
+        "Single bedside monitor display failure",
+        "Telemetry transmitter battery depletion",
+        "Historical data trending module offline",
+        "Secondary display monitor malfunction"
+      ]
+    }
+  }
+}

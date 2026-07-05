@@ -1,0 +1,83 @@
+{
+  "contract_id": "SLA-2024-0156",
+  "vendor": "SecureNet Facility Services SAS",
+  "client": "Acme Logistics SA",
+  "effective_date": "2024-06-01",
+  "expiry_date": "2027-05-31",
+  "service_description": "Physical security systems maintenance, monitoring, and emergency repair for all Acme Logistics SA facilities. Coverage includes access control systems, CCTV surveillance, perimeter intrusion detection, fire alarm systems, and intercom networks across Warehouses A, B, and C.",
+  "clauses": [
+    {
+      "clause_id": "3.1",
+      "section": "3. Response & Availability",
+      "title": "Response Time Obligation",
+      "text": "Vendor shall acknowledge any Severity 1 (S1) incident within 15 minutes. For S1 incidents affecting access control or fire alarm systems, a qualified security technician must be on-site within 1 hour. For S2 incidents, response within 4 hours is required. Failure to meet response times on more than 3 incidents per quarter constitutes a breach under Section 7.1.",
+      "response_time_minutes": 15,
+      "onsite_time_hours": 1,
+      "max_response_breaches_per_quarter": 3
+    },
+    {
+      "clause_id": "3.2",
+      "section": "3. Response & Availability",
+      "title": "Maximum Downtime Allowance",
+      "text": "For S1 incidents affecting access control or fire alarm systems, maximum allowable downtime is 2 hours per incident, measured from ticket creation to system restoration. For S2 incidents, maximum allowable downtime is 8 hours per incident. For S3 incidents, next-business-day resolution applies. Downtime caused by third-party power failure or Force Majeure (Section 11) is excluded.",
+      "max_downtime_hours_per_month": 2,
+      "exclusions": ["third_party_power_failure", "force_majeure"],
+      "measurement": "ticket_creation_to_system_restoration"
+    },
+    {
+      "clause_id": "7.1",
+      "section": "7. Penalties & Service Credits",
+      "title": "Service Credit Schedule — Downtime Breach",
+      "text": "For each full hour of downtime exceeding the allowance in Clause 3.2, Vendor shall issue a service credit of €1,200.00 per excess hour. For access control failures during business hours (06:00-22:00), the rate escalates to €2,000.00 per excess hour. Service credits are capped at 75% of the monthly service fee (€6,000.00 of the €8,000.00 monthly fee). Credits must be applied within 45 days.",
+      "penalty_per_hour_eur": 1200,
+      "penalty_per_hour_business_hours_eur": 2000,
+      "penalty_cap_eur": 6000,
+      "monthly_service_fee_eur": 8000,
+      "cap_basis": "75_percent_monthly_fee"
+    },
+    {
+      "clause_id": "7.2",
+      "section": "7. Penalties & Service Credits",
+      "title": "Service Credit Schedule — Response Time Breach",
+      "text": "For each incident where Vendor fails to meet response time obligations in Clause 3.1, a fixed service credit of €750.00 per incident applies. Beyond 3 incidents per quarter, the penalty escalates to €1,500.00 per additional incident.",
+      "penalty_per_incident_eur": 750,
+      "escalated_penalty_per_incident_eur": 1500,
+      "max_free_breaches_per_quarter": 3
+    }
+  ],
+  "severity_definitions": {
+    "S1": {
+      "label": "Critical",
+      "description": "Complete failure of access control, fire alarm, or CCTV systems affecting security compliance or regulatory requirements.",
+      "response_time_minutes": 15,
+      "examples": [
+        "All access control doors unlocked and unresponsive",
+        "Fire alarm control panel total failure",
+        "CCTV recording server offline during incident",
+        "Perimeter fence intrusion system down"
+      ]
+    },
+    "S2": {
+      "label": "Major",
+      "description": "Partial system degradation. Core functionality impaired but not fully lost. Redundant systems available.",
+      "response_time_minutes": 60,
+      "examples": [
+        "Single access door reader failure",
+        "Individual CCTV camera offline",
+        "Intercom station malfunction",
+        "Backup battery low warning"
+      ]
+    },
+    "S3": {
+      "label": "Minor",
+      "description": "Non-critical anomaly. No immediate security risk. Scheduled repair acceptable.",
+      "response_time_minutes": 240,
+      "examples": [
+        "Keypad button worn",
+        "Camera lens cleaning needed",
+        "Software update pending",
+        "Routine calibration"
+      ]
+    }
+  }
+}

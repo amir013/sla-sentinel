@@ -1,0 +1,66 @@
+{
+  "contract_id": "SLA-2025-0071",
+  "vendor": "DataStream Networks SAS",
+  "client": "Acme Logistics SA",
+  "effective_date": "2025-03-01",
+  "expiry_date": "2028-02-28",
+  "service_description": "Managed network infrastructure and connectivity services for all Acme Logistics SA facilities. Coverage includes enterprise MPLS WAN connecting Lyon Distribution Center with 4 regional warehouses, internet failover (dual 10Gbps circuits), SD-WAN orchestration, WiFi 6 access points across all facilities, and 24/7 network operations center (NOC) monitoring. Service is critical to warehouse management system (WMS) connectivity — network outage halts all barcode scanning and automated sortation.",
+  "clauses": [
+    {
+      "clause_id": "3.1",
+      "section": "3. Service Levels — Network Availability",
+      "title": "Core Network Uptime Guarantee",
+      "text": "Vendor guarantees 99.99% core MPLS network availability measured monthly, excluding scheduled maintenance windows (notified 14 days in advance). Availability is calculated as (total minutes in month - unscheduled outage minutes) / total minutes. Any month falling below 99.99% but above 99.9% triggers a service credit of 10% of monthly fee. Below 99.9% but above 99.0% triggers 25% credit. Below 99.0% triggers 50% credit plus Client's right to terminate under Section 11.4.",
+      "uptime_target_pct": 99.99,
+      "credit_tiers": [
+        { "min_uptime": 99.99, "credit_pct": 0 },
+        { "min_uptime": 99.9, "credit_pct": 10 },
+        { "min_uptime": 99.0, "credit_pct": 25 },
+        { "min_uptime": 0, "credit_pct": 50 }
+      ]
+    },
+    {
+      "clause_id": "3.2",
+      "section": "3. Service Levels — Network Availability",
+      "title": "Incident Response & Resolution Time",
+      "text": "For Severity 1 (total WAN outage affecting warehouse operations), Vendor must acknowledge within 5 minutes and restore service within 2 hours. For Severity 2 (partial degradation — single site offline or throughput below 50%), acknowledgment within 15 minutes and restoration within 4 hours. For Severity 3 (non-critical), acknowledgment within 1 hour and resolution within 24 hours.",
+      "response_time_minutes": 5,
+      "resolution_time_hours_s1": 2,
+      "resolution_time_hours_s2": 4,
+      "max_downtime_hours_per_month": 2,
+      "max_response_breaches_per_month": 2
+    },
+    {
+      "clause_id": "7.1",
+      "section": "7. Penalties",
+      "title": "Service Credit — Network Outage",
+      "text": "For each full hour of Severity 1 WAN outage exceeding the 2-hour resolution target in Clause 3.2, Vendor shall issue a service credit of €3,000.00 per hour. For Severity 2, the rate is €1,500.00 per hour beyond the 4-hour target. Additionally, any Severity 1 outage during warehouse operating hours (05:00-23:00) incurs a business impact supplement of €5,000.00 per incident, reflecting the operational cost of reverting to manual processes. Total monthly credits capped at 100% of the monthly service fee (€18,000.00).",
+      "penalty_per_hour_eur": 3000,
+      "penalty_per_hour_s1_eur": 3000,
+      "penalty_per_hour_s2_eur": 1500,
+      "business_impact_supplement_eur": 5000,
+      "penalty_cap_eur": 18000,
+      "monthly_service_fee_eur": 18000
+    }
+  ],
+  "severity_definitions": {
+    "S1": {
+      "label": "Critical",
+      "description": "Total WAN outage affecting Lyon Distribution Center. Warehouse management system offline. Barcode scanning and automated sortation halted.",
+      "response_time_minutes": 5,
+      "examples": ["MPLS circuit down", "Core router failure", "DDoS attack saturating links"]
+    },
+    "S2": {
+      "label": "Major",
+      "description": "Single regional warehouse offline. WAN throughput below 50%. SD-WAN failover not engaging correctly.",
+      "response_time_minutes": 15,
+      "examples": ["Branch router failure", "Local loop degradation", "DNS resolution failure"]
+    },
+    "S3": {
+      "label": "Minor",
+      "description": "Non-critical issue. Redundant path available. No operational impact.",
+      "response_time_minutes": 60,
+      "examples": ["Single AP offline", "Monitoring alert false positive", "Firmware update required"]
+    }
+  }
+}

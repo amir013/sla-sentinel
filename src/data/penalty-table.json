@@ -1,0 +1,48 @@
+{
+  "contract_id": "SLA-2025-0042",
+  "penalty_structures": [
+    {
+      "type": "downtime_breach",
+      "clause_ref": "8.1",
+      "trigger": "downtime_exceeds_monthly_allowance",
+      "calculation": {
+        "method": "per_excess_hour",
+        "rate_eur_per_hour": 800,
+        "rounding": "ceiling_to_full_hour",
+        "grace_minutes": 0
+      },
+      "cap": {
+        "amount_eur": 6000,
+        "basis": "50_percent_of_monthly_fee",
+        "monthly_fee_eur": 12000
+      },
+      "repeat_breach_escalation": {
+        "threshold_breaches": 3,
+        "window_months": 12,
+        "consequence": "client_may_terminate_for_cause"
+      }
+    },
+    {
+      "type": "response_time_breach",
+      "clause_ref": "8.2",
+      "trigger": "response_time_exceeded",
+      "calculation": {
+        "method": "fixed_per_incident",
+        "base_rate_eur": 500,
+        "free_breaches_per_month": 2,
+        "escalated_rate_eur": 1000
+      },
+      "cap": {
+        "amount_eur": null,
+        "note": "No separate cap; combined credits still subject to 50% monthly fee cap under 8.1"
+      }
+    }
+  ],
+  "vendor_performance_baseline": {
+    "s1_response_target_minutes": 30,
+    "s1_onsite_target_hours": 2,
+    "s1_max_downtime_hours_per_month": 4,
+    "s2_response_target_minutes": 60,
+    "s2_max_downtime_hours_per_month": 8
+  }
+}

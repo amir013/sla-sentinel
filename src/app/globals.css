@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Fira Code", monospace;
+  --color-navy: #1a1d2e;
+  --color-navy-light: #252a3e;
+  --color-slate-cool: #64748b;
+  --color-teal-accent: #0d9488;
+  --color-teal-light: #f0fdfa;
+  --color-surface: #f8f9fb;
+  --color-breach: #dc2626;
+  --color-breach-light: #fef2f2;
+  --color-clear: #059669;
+  --color-clear-light: #ecfdf5;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes revealBorder {
+  from { border-color: transparent; }
+  to { border-color: #dc2626; }
+}
+
+.animate-fadeIn { animation: fadeIn 0.5s ease-out forwards; }
+.animate-revealBreach { animation: revealBorder 0.8s ease-out forwards; }
+
+/* Print: hide UI chrome, show only the report */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; font-size: 11px; }
+  @page { margin: 12mm; size: A4; }
 }
